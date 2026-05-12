@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sagar Modi — Senior iOS Developer & Team Lead</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0e;
+    --ink-muted: #555;
+    --ink-faint: #999;
+    --bg: #faf9f6;
+    --bg-card: #ffffff;
+    --accent: #1a6bff;
+    --accent-warm: #ff6b2b;
+    --accent-teal: #0ca678;
+    --border: rgba(0,0,0,0.09);
+    --border-strong: rgba(0,0,0,0.16);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 60px;
+    background: rgba(250,249,246,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--ink-muted);
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: #fff;
+    padding: 7px 18px; border-radius: 50px;
+    font-size: 13px; font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.82; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    gap: 60px;
+  }
+  .hero-left {}
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #fff; border: 0.5px solid var(--border-strong);
+    border-radius: 50px; padding: 5px 14px 5px 8px;
+    font-size: 12px; font-weight: 500; color: var(--ink-muted);
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+  .hero-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent-teal);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.25); }
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .hero-name em { font-style: italic; color: var(--accent); }
+  .hero-title {
+    font-size: 18px; font-weight: 300; color: var(--ink-muted);
+    margin-bottom: 28px; letter-spacing: 0.01em;
+  }
+  .hero-desc {
+    font-size: 15px; color: var(--ink-muted); line-height: 1.75;
+    max-width: 480px; margin-bottom: 36px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: #fff;
+    padding: 13px 28px; border-radius: 50px;
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.82; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: var(--ink);
+    padding: 12px 28px; border-radius: 50px;
+    border: 1px solid var(--border-strong);
+    font-size: 14px; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { background: rgba(0,0,0,0.04); transform: translateY(-1px); }
+
+  .hero-right {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .hero-stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .stat-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.07); }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 42px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--ink-muted); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+  .stat-card.accent-blue { border-top: 3px solid var(--accent); }
+  .stat-card.accent-warm { border-top: 3px solid var(--accent-warm); }
+  .stat-card.accent-teal { border-top: 3px solid var(--accent-teal); }
+  .stat-card.accent-ink { border-top: 3px solid var(--ink); }
+
+  .avail-card {
+    background: #fff; border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .avail-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #e7f9f2; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .avail-text { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+  .avail-text strong { color: var(--ink); display: block; font-size: 14px; margin-bottom: 2px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 48px; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px;
+  }
+  .section-heading {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    color: var(--ink); margin-bottom: 48px;
+  }
+  .section-heading em { font-style: italic; color: var(--ink-muted); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--ink); color: #fff; }
+  #skills .section-label { color: var(--accent-warm); }
+  #skills .section-heading { color: #fff; }
+  #skills .section-heading em { color: rgba(255,255,255,0.45); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    border: 0.5px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .skill-group {
+    padding: 28px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+  }
+  .skill-group:hover { background: rgba(255,255,255,0.08); }
+  .skill-group-name {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.45);
+    margin-bottom: 12px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .skill-tag {
+    background: rgba(255,255,255,0.09);
+    color: rgba(255,255,255,0.85);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 16px; bottom: 16px;
+    width: 1px; background: var(--border-strong);
+  }
+  .timeline-item {
+    position: relative;
+    padding-left: 36px;
+    margin-bottom: 52px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -5px; top: 16px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .timeline-item:first-child::before { background: var(--accent); }
+  .timeline-period {
+    font-family: var(--mono);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--ink-muted); margin-bottom: 6px;
+  }
+  .timeline-role {
+    font-size: 18px; font-weight: 600; color: var(--ink);
+    margin-bottom: 2px; line-height: 1.3;
+  }
+  .timeline-company {
+    font-size: 14px; color: var(--accent); font-weight: 500;
+    margin-bottom: 14px;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 14px; color: var(--ink-muted);
+    padding: 5px 0 5px 16px;
+    position: relative; line-height: 1.6;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .timeline-bullets li:last-child { border-bottom: none; }
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 11px;
+    top: 7px;
+  }
+  .timeline-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tech-chip {
+    background: #f0f0ee; color: var(--ink);
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.03em;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: #f4f2ef; }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: transform 0.22s, box-shadow 0.22s;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .project-card.c1::before { background: var(--accent); }
+  .project-card.c2::before { background: var(--accent-warm); }
+  .project-card.c3::before { background: var(--accent-teal); }
+  .project-card.c4::before { background: #8b5cf6; }
+  .project-card.c5::before { background: #f59e0b; }
+  .project-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.09); }
+
+  .project-number {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--ink-faint); letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .project-name {
+    font-size: 18px; font-weight: 600; color: var(--ink);
+    margin-bottom: 4px; line-height: 1.25;
+  }
+  .project-company {
+    font-size: 12px; color: var(--ink-muted); margin-bottom: 14px;
+  }
+  .project-desc {
+    font-size: 13px; color: var(--ink-muted);
+    line-height: 1.65; margin-bottom: 14px;
+  }
+  .project-bullets { list-style: none; }
+  .project-bullets li {
+    font-size: 12px; color: var(--ink-muted);
+    padding: 3px 0 3px 14px; position: relative;
+  }
+  .project-bullets li::before { content: '•'; position: absolute; left: 0; color: var(--ink-faint); }
+
+  /* ── ABOUT / CONTACT ── */
+  #contact { background: var(--bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    background: #fff; border: 0.5px solid var(--border);
+    border-radius: var(--radius); padding: 16px 20px;
+    text-decoration: none; color: var(--ink);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .contact-item:hover { transform: translateX(4px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .contact-item-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .contact-item-text { font-size: 13px; }
+  .contact-item-text strong { display: block; font-weight: 500; margin-bottom: 1px; }
+  .contact-item-text span { color: var(--ink-muted); font-size: 12px; }
+
+  .edu-card {
+    background: #fff; border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg); padding: 28px;
+  }
+  .edu-item { padding: 14px 0; border-bottom: 0.5px solid var(--border); }
+  .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .edu-degree { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+  .edu-school { font-size: 13px; color: var(--ink-muted); margin-bottom: 2px; }
+  .edu-year { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.05em; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 32px 48px;
+    font-size: 12px; letter-spacing: 0.03em;
+  }
+  footer strong { color: rgba(255,255,255,0.85); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+    section { padding: 64px 24px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">SM_portfolio</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:sagarmodi61@gmail.com">Hire me →</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Available · Immediate Joiner
+    </div>
+    <h1 class="hero-name">Sagar<br><em>Modi</em></h1>
+    <p class="hero-title">Senior iOS Developer &amp; Team Lead</p>
+    <p class="hero-desc">
+      9+ years building scalable, high-performance iOS and cross-platform apps. 
+      Expert in Swift, SwiftUI, and React Native with a track record of shipping 
+      90+ production apps across enterprise and SaaS domains.
+    </p>
+    <div class="hero-actions">
+      <a href="mailto:sagarmodi61@gmail.com" class="btn-primary">Get in touch</a>
+      <a href="https://www.linkedin.com/in/sagarmodi61" target="_blank" class="btn-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stat-grid">
+      <div class="stat-card accent-blue">
+        <div class="stat-number">9+</div>
+        <div class="stat-label">Years experience</div>
+      </div>
+      <div class="stat-card accent-warm">
+        <div class="stat-number">90+</div>
+        <div class="stat-label">Apps shipped</div>
+      </div>
+      <div class="stat-card accent-teal">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Companies</div>
+      </div>
+      <div class="stat-card accent-ink">
+        <div class="stat-number">MCA</div>
+        <div class="stat-label">Master's degree</div>
+      </div>
+    </div>
+    <div class="avail-card">
+      <div class="avail-icon">📍</div>
+      <div class="avail-text">
+        <strong>Ahmedabad, Gujarat · Open to Relocation</strong>
+        Immediate joiner · Pan-India · Remote &amp; Hybrid · On-site
+      </div>
+    </div>
+    <div class="avail-card">
+      <div class="avail-icon">📞</div>
+      <div class="avail-text">
+        <strong>+91 81283 80042</strong>
+        sagarmodi61@gmail.com
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical arsenal</div>
+  <h2 class="section-heading">Skills &amp; <em>technologies</em></h2>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-name">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Swift</span>
+        <span class="skill-tag">Objective-C</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SwiftUI</span>
+        <span class="skill-tag">UIKit</span>
+        <span class="skill-tag">React Native</span>
+        <span class="skill-tag">Combine</span>
+        <span class="skill-tag">Core Data</span>
+        <span class="skill-tag">AVFoundation</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Architecture</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MVVM</span>
+        <span class="skill-tag">Clean Architecture</span>
+        <span class="skill-tag">VIPER</span>
+        <span class="skill-tag">MVC</span>
+        <span class="skill-tag">Dependency Injection</span>
+        <span class="skill-tag">Modular Design</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">SDKs & Libraries</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Stripe SDK</span>
+        <span class="skill-tag">PayPal SDK</span>
+        <span class="skill-tag">Razorpay</span>
+        <span class="skill-tag">Apple Pay</span>
+        <span class="skill-tag">In-App Purchases</span>
+        <span class="skill-tag">MapKit</span>
+        <span class="skill-tag">Core Bluetooth</span>
+        <span class="skill-tag">NFC</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Tools & CI/CD</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Xcode</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">TestFlight</span>
+        <span class="skill-tag">Crashlytics</span>
+        <span class="skill-tag">Jira</span>
+        <span class="skill-tag">Azure Boards</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">SwiftLint</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Security & Database</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SSL Pinning</span>
+        <span class="skill-tag">Keychain</span>
+        <span class="skill-tag">OAuth</span>
+        <span class="skill-tag">Push Notifications</span>
+        <span class="skill-tag">Core Data</span>
+        <span class="skill-tag">SQLite</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career history</div>
+  <h2 class="section-heading">Work <em>experience</em></h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-period">May 2022 — Present</div>
+      <div class="timeline-role">Team Leader · Senior Frontend / iOS Developer</div>
+      <div class="timeline-company">Communities Heritage Limited, Ahmedabad</div>
+      <ul class="timeline-bullets">
+        <li>Led end-to-end frontend delivery of 90+ production iOS apps across enterprise and SaaS domains (Adani, Kuwait) — architecture, development, QA, and App Store releases.</li>
+        <li>Defined MVVM and Clean Architecture standards enabling scalable modular design and parallel team development, reducing defect rates and onboarding time.</li>
+        <li>Drove performance optimisation (caching, lazy loading, image pipelines), cutting app launch times and content load latency significantly under peak usage.</li>
+        <li>Managed Git branching, CI/CD pipelines (TestFlight, Crashlytics), and Agile sprints — maintaining a stable release cadence.</li>
+        <li>Implemented offline caching, push notifications, and deep linking — measurably increasing user engagement and retention.</li>
+      </ul>
+      <div class="timeline-tech">
+        <span class="tech-chip">Swift</span><span class="tech-chip">SwiftUI</span><span class="tech-chip">UIKit</span>
+        <span class="tech-chip">React Native</span><span class="tech-chip">MVVM</span><span class="tech-chip">Combine</span>
+        <span class="tech-chip">Core Data</span><span class="tech-chip">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Nov 2021 — Apr 2022</div>
+      <div class="timeline-role">Mobile Application Developer (React Native / iOS)</div>
+      <div class="timeline-company">Samyak Infotech Pvt. Ltd., Ahmedabad</div>
+      <ul class="timeline-bullets">
+        <li>Built cross-platform features using React Native and native iOS (Swift/UIKit) with MVVM architecture, accelerating feature delivery cycles.</li>
+        <li>Integrated REST APIs with optimised threading (GCD) and rendering pipelines, significantly reducing UI latency.</li>
+        <li>Increased unit test coverage and added CI smoke tests, reducing regression issues across releases.</li>
+      </ul>
+      <div class="timeline-tech">
+        <span class="tech-chip">React Native</span><span class="tech-chip">Swift</span><span class="tech-chip">UIKit</span>
+        <span class="tech-chip">MVVM</span><span class="tech-chip">GCD</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Sep 2018 — Oct 2021</div>
+      <div class="timeline-role">Senior iOS Developer</div>
+      <div class="timeline-company">AIS Technolabs Pvt. Ltd., Ahmedabad</div>
+      <ul class="timeline-bullets">
+        <li>Provided technical leadership across cross-functional teams, aligning frontend architecture and coding standards.</li>
+        <li>Integrated third-party payment SDKs (Stripe, PayPal, Razorpay, Apple Pay) and defined clear API contracts.</li>
+        <li>Optimised image handling and view reuse, reducing CPU usage and improving app launch performance.</li>
+        <li>Led sprint-based feature delivery and task delegation, maintaining strong sprint adherence across quarters.</li>
+      </ul>
+      <div class="timeline-tech">
+        <span class="tech-chip">Swift</span><span class="tech-chip">UIKit</span><span class="tech-chip">MVVM</span>
+        <span class="tech-chip">Stripe</span><span class="tech-chip">PayPal</span><span class="tech-chip">Apple Pay</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Dec 2016 — Sep 2018</div>
+      <div class="timeline-role">iOS Developer</div>
+      <div class="timeline-company">SevenStar Infotech, Ahmedabad</div>
+      <ul class="timeline-bullets">
+        <li>Built iPhone and iPad applications using Swift and Auto Layout (Size Classes), minimising layout defects.</li>
+        <li>Created reusable UI components, increasing code reuse and reducing development time for new features.</li>
+      </ul>
+      <div class="timeline-tech">
+        <span class="tech-chip">Swift</span><span class="tech-chip">UIKit</span><span class="tech-chip">Auto Layout</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Aug 2015 — Nov 2016</div>
+      <div class="timeline-role">iOS Developer</div>
+      <div class="timeline-company">Humanoid Info Hub, Ahmedabad</div>
+      <ul class="timeline-bullets">
+        <li>Developed iOS applications in Objective-C and Swift, contributing to early architecture decisions.</li>
+        <li>Prototyped core user flows and project structure, accelerating overall development progress.</li>
+      </ul>
+      <div class="timeline-tech">
+        <span class="tech-chip">Objective-C</span><span class="tech-chip">Swift</span><span class="tech-chip">UIKit</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected work</div>
+  <h2 class="section-heading">Key <em>projects</em></h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card c1">
+      <div class="project-number">01 / Communities Heritage Limited</div>
+      <div class="project-name">Myco App</div>
+      <div class="project-company">Enterprise communication platform</div>
+      <p class="project-desc">Full-featured platform with directory, events, documents, polls, and timeline — built for enterprise-scale usage.</p>
+      <ul class="project-bullets">
+        <li>MVVM modularization and REST integrations, expanding feature set while reducing defect rates</li>
+        <li>Push notifications and offline caching for core modules, boosting user engagement</li>
+      </ul>
+    </div>
+
+    <div class="project-card c2">
+      <div class="project-number">02 / Communities Heritage Limited</div>
+      <div class="project-name">My Association App</div>
+      <div class="project-company">Closed-network business platform</div>
+      <p class="project-desc">Secure closed-network app for business associations with communication and document sharing features.</p>
+      <ul class="project-bullets">
+        <li>Secure role-based authentication, improving member activation and platform adoption</li>
+        <li>Optimised list virtualisation and pagination, cutting content load times significantly</li>
+      </ul>
+    </div>
+
+    <div class="project-card c3">
+      <div class="project-number">03 / AIS Technolabs</div>
+      <div class="project-name">Sportsgram</div>
+      <div class="project-company">Fitness &amp; training app</div>
+      <p class="project-desc">Fitness and training application featuring video programs, workout plans, and booking functionality.</p>
+      <ul class="project-bullets">
+        <li>Video streaming and caching pipeline, lowering buffering frequency</li>
+        <li>Booking workflows with calendar integration, boosting conversion rates</li>
+      </ul>
+    </div>
+
+    <div class="project-card c4">
+      <div class="project-number">04 / AIS Technolabs</div>
+      <div class="project-name">Wonga ChatApp</div>
+      <div class="project-company">Real-time messaging &amp; VoIP</div>
+      <p class="project-desc">Real-time chat application with VoIP/video calling, file sharing, and background sync capabilities.</p>
+      <ul class="project-bullets">
+        <li>Real-time messaging with background sync, achieving fast message delivery</li>
+        <li>VoIP calling and push notifications, growing daily active users</li>
+      </ul>
+    </div>
+
+    <div class="project-card c5" style="grid-column: span 1;">
+      <div class="project-number">05 / Communities Heritage Limited</div>
+      <div class="project-name">90+ Enterprise Apps</div>
+      <div class="project-company">Adani, Kuwait &amp; SaaS platforms</div>
+      <p class="project-desc">Shipped over 90 production iOS apps to the App Store across enterprise domains and SaaS platforms.</p>
+      <ul class="project-bullets">
+        <li>Built and reused shared modules across apps, reducing duplicate code and release cycles</li>
+        <li>Full lifecycle ownership: architecture → QA → App Store releases</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's connect</div>
+  <h2 class="section-heading">Get in <em>touch</em></h2>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="tel:+918128380042" class="contact-item">
+        <div class="contact-item-icon" style="background:#e8f4ff;">📱</div>
+        <div class="contact-item-text">
+          <strong>Phone</strong>
+          <span>+91 81283 80042</span>
+        </div>
+      </a>
+      <a href="mailto:sagarmodi61@gmail.com" class="contact-item">
+        <div class="contact-item-icon" style="background:#fff0e8;">✉️</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <span>sagarmodi61@gmail.com</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/sagarmodi61" target="_blank" class="contact-item">
+        <div class="contact-item-icon" style="background:#e8f0ff;">💼</div>
+        <div class="contact-item-text">
+          <strong>LinkedIn</strong>
+          <span>linkedin.com/in/sagarmodi61</span>
+        </div>
+      </a>
+      <a href="#" class="contact-item">
+        <div class="contact-item-icon" style="background:#e8fff3;">📍</div>
+        <div class="contact-item-text">
+          <strong>Location</strong>
+          <span>Ahmedabad, Gujarat, India · Open to Relocation</span>
+        </div>
+      </a>
+    </div>
+
+    <div>
+      <h3 style="font-size:14px; font-weight:500; color:var(--ink-muted); letter-spacing:0.06em; text-transform:uppercase; margin-bottom:20px; font-family:var(--mono);">Education</h3>
+      <div class="edu-card">
+        <div class="edu-item">
+          <div class="edu-degree">Master of Computer Applications (MCA)</div>
+          <div class="edu-school">Shri Chimanbhai Patel College (GTU)</div>
+          <div class="edu-school" style="margin-bottom:6px;">Ahmedabad, Gujarat</div>
+          <div class="edu-year">MAY 2015</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="edu-school">Hemchandracharya North Gujarat University</div>
+          <div class="edu-school" style="margin-bottom:6px;">Patan, Gujarat</div>
+          <div class="edu-year">MAY 2012</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Sagar Modi</strong> · Senior iOS Developer &amp; Team Lead · Ahmedabad, India<br>
+  <span style="margin-top:6px; display:inline-block;">Built with care · Open to opportunities across India</span>
+</footer>
+
+</body>
+</html>
